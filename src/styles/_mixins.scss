@@ -1,0 +1,100 @@
+@use 'variables' as *;
+
+@mixin container {
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin mobile {
+  @media (max-width: #{$bp-tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $bp-tablet) and (max-width: #{$bp-desktop - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-down {
+  @media (max-width: #{$bp-desktop - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin btn-primary {
+  display: inline-block;
+  font-family: $font-primary;
+  font-weight: 800;
+  font-size: 16px;
+  color: $white;
+  background: $primary;
+  padding: 16px 34px;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-btn;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin section-title {
+  font-weight: 700;
+  font-size: 30px;
+  margin: 0;
+  color: $dark;
+  display: inline-block;
+  position: relative;
+
+  .underline {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -14px;
+    width: 116px;
+    height: 7px;
+    background: $primary;
+    border-radius: 4px;
+  }
+}
+
+@mixin icon-box($bg) {
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
+  background: $bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}

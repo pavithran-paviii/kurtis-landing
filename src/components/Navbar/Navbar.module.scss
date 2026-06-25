@@ -1,0 +1,225 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: $white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.inner {
+  @include container;
+  @include flex-between;
+  height: 78px;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.logoText {
+  font-family: $font-cursive;
+  font-size: 34px;
+  line-height: 1;
+  color: #101010;
+  white-space: nowrap;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang {
+  font-size: 17px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.arrow {
+  font-size: 10px;
+}
+
+.btnSignup {
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 15px;
+  color: $white;
+  background: $primary;
+  padding: 11px 22px;
+  border-radius: $radius-sm;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.88;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.btnLogin {
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+  background: $white;
+  border: 1px solid #DADADA;
+  padding: 10px 22px;
+  border-radius: $radius-sm;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  margin-left: 4px;
+
+  span {
+    width: 24px;
+    height: 3px;
+    background: $primary;
+    border-radius: 2px;
+    display: block;
+    transition: transform 0.2s;
+  }
+
+  @include tablet-down {
+    display: flex;
+  }
+}
+
+// Mobile nav drawer
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  @include tablet-down {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: $white;
+    z-index: 100;
+    padding: 80px 32px 40px;
+    gap: 8px;
+    box-shadow: -4px 0 30px rgba(0, 0, 0, 0.12);
+    transition: right 0.3s ease;
+  }
+
+  &.navOpen {
+    right: 0;
+  }
+}
+
+.navLink {
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $primary;
+  }
+
+  @include desktop {
+    display: none;
+  }
+
+  @include tablet-down {
+    font-size: 18px;
+    padding: 10px 0;
+    width: 100%;
+    border-bottom: 1px solid $bg-light;
+  }
+}
+
+.navDivider {
+  @include desktop {
+    display: none;
+  }
+
+  @include tablet-down {
+    height: 16px;
+  }
+}
+
+.closeBtn {
+  display: none;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: $dark;
+
+  @include tablet-down {
+    display: block;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 99;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+// Hide desktop-only items inside mobile nav
+.nav .btnSignup,
+.nav .btnLogin {
+  @include tablet-down {
+    display: flex;
+    margin-top: 8px;
+    width: 100%;
+    justify-content: center;
+  }
+}

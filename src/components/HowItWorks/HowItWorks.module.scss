@@ -1,0 +1,122 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding: 30px 0 60px;
+}
+
+.inner {
+  @include container;
+}
+
+.titleWrap {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 30px;
+  color: $dark;
+  display: inline-block;
+  position: relative;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+.underline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -14px;
+  width: 116px;
+  height: 7px;
+  background: $primary;
+  border-radius: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 30px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+}
+
+.rowImgLeft {
+  .imgCol { order: 0; }
+  .textCol { order: 1; }
+
+  @include tablet-down {
+    .imgCol { order: 0; }
+    .textCol { order: 1; }
+  }
+}
+
+.rowImgRight {
+  .imgCol { order: 1; }
+  .textCol { order: 0; }
+
+  @include tablet-down {
+    .imgCol { order: 0; }
+    .textCol { order: 1; }
+  }
+}
+
+.imgCol {
+  display: flex;
+  justify-content: center;
+}
+
+.img {
+  max-width: 300px;
+  max-height: 300px;
+  object-fit: contain;
+
+  @include mobile {
+    max-width: 220px;
+    max-height: 220px;
+  }
+}
+
+.textCol {
+  @include tablet-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.stepTitle {
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 12px;
+  color: $dark;
+
+  @include mobile {
+    font-size: 22px;
+  }
+}
+
+.stepDesc {
+  font-size: 18px;
+  color: $muted;
+  line-height: 1.55;
+  max-width: 380px;
+
+  @include mobile {
+    font-size: 16px;
+  }
+}

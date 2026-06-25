@@ -1,0 +1,162 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.teaser {
+  text-align: center;
+  padding: 48px $container-padding 40px;
+}
+
+.teaserHeading {
+  font-family: $font-heading;
+  font-weight: 800;
+  font-size: 36px;
+  color: $dark;
+  margin-bottom: 10px;
+
+  @include mobile {
+    font-size: 26px;
+  }
+}
+
+.teaserSub {
+  font-family: $font-heading;
+  font-weight: 500;
+  font-size: 24px;
+  color: $muted;
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+.band {
+  background: $accent;
+  padding: 96px $container-padding;
+  text-align: center;
+
+  @include mobile {
+    padding: 60px 20px;
+  }
+}
+
+.logoRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.logoIcon {
+  width: 44px;
+  height: 44px;
+}
+
+.logoText {
+  font-family: $font-cursive;
+  font-size: 48px;
+  line-height: 1;
+  color: $white;
+
+  @include mobile {
+    font-size: 32px;
+  }
+}
+
+.form {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  background: $white;
+  border-radius: 40px;
+  padding: 8px 8px 8px 26px;
+  box-shadow: $shadow-input;
+}
+
+.input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  font-family: $font-primary;
+  color: $dark;
+  background: transparent;
+
+  &::placeholder {
+    color: #aaa;
+  }
+
+  @include mobile {
+    font-size: 15px;
+  }
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+.hint {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 16px;
+}
+
+.more {
+  text-align: center;
+  padding: 64px $container-padding;
+
+  @include mobile {
+    padding: 48px 20px;
+  }
+}
+
+.moreStatic {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 32px;
+  color: $dark;
+
+  @include mobile {
+    font-size: 22px;
+  }
+}
+
+.moreLink {
+  font-family: $font-primary;
+  font-weight: 700;
+  font-size: 32px;
+  color: $primary;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @include mobile {
+    font-size: 22px;
+    display: block;
+    margin-top: 8px;
+  }
+}

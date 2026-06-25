@@ -1,0 +1,72 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding: 50px 0 90px;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+}
+
+.imgCol {
+  display: flex;
+  justify-content: center;
+
+  @include tablet-down {
+    order: -1;
+  }
+}
+
+.img {
+  max-width: 360px;
+  max-height: 360px;
+  object-fit: contain;
+
+  @include mobile {
+    max-width: 260px;
+    max-height: 260px;
+  }
+}
+
+.textCol {
+  @include tablet-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.heading {
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: $dark;
+  margin-bottom: 28px;
+
+  @include tablet {
+    font-size: 44px;
+  }
+
+  @include mobile {
+    font-size: 34px;
+  }
+}
+
+.cta {
+  @include btn-primary;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 34px;
+}

@@ -1,0 +1,179 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding: 70px 0 40px;
+}
+
+.titleWrap {
+  text-align: center;
+  margin-bottom: 44px;
+  padding: 0 $container-padding;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 30px;
+  color: $dark;
+  display: inline-block;
+  position: relative;
+
+  @include mobile {
+    font-size: 22px;
+  }
+}
+
+.underline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -14px;
+  width: 116px;
+  height: 7px;
+  background: $primary;
+  border-radius: 4px;
+}
+
+.track {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 14px max(32px, calc((100vw - #{$container-width}) / 2 + 32px));
+  scroll-padding-left: 32px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include mobile {
+    gap: 16px;
+    padding: 14px 20px;
+  }
+}
+
+.card {
+  scroll-snap-align: center;
+  flex: 0 0 600px;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  display: flex;
+  box-shadow: $shadow-card;
+  position: relative;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  @include tablet {
+    flex: 0 0 480px;
+  }
+
+  @include mobile {
+    flex: 0 0 calc(100vw - 40px);
+    flex-direction: column;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 22px;
+  left: 38px;
+  background: #2F281E;
+  color: $white;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 16px;
+  border-radius: 20px;
+}
+
+.cardBody {
+  flex: 1.1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .badge ~ & {
+    padding-top: 64px;
+  }
+
+  @include mobile {
+    padding: 28px 24px;
+  }
+}
+
+.cardTitle {
+  font-weight: 800;
+  font-size: 26px;
+  margin-bottom: 12px;
+
+  @include mobile {
+    font-size: 22px;
+  }
+}
+
+.cardDesc {
+  font-size: 16px;
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+
+.cardLink {
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 2px solid;
+  padding-bottom: 2px;
+  align-self: flex-start;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.cardImg {
+  flex: 0.9;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @include mobile {
+    height: 180px;
+    flex: none;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #C4C4C4;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+
+  &:hover {
+    transform: scale(1.3);
+  }
+}
+
+.dotActive {
+  background: $primary;
+  transform: scale(1.2);
+}

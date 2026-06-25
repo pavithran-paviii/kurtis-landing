@@ -1,0 +1,156 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.hero {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  padding-top: 46px;
+  padding-bottom: 70px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+    padding-bottom: 50px;
+    gap: 40px;
+  }
+
+  @include mobile {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+}
+
+.content {
+  @include tablet-down {
+    text-align: center;
+  }
+}
+
+.heading {
+  font-weight: 700;
+  font-size: 62px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: $dark;
+
+  @include tablet {
+    font-size: 48px;
+  }
+
+  @include mobile {
+    font-size: 40px;
+  }
+}
+
+.sub {
+  font-size: 22px;
+  color: $muted;
+  max-width: 430px;
+  margin: 22px 0 30px;
+
+  @include tablet-down {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+.cta {
+  @include btn-primary;
+  font-size: 16px;
+  padding: 18px 40px;
+}
+
+.download {
+  margin-top: 30px;
+}
+
+.downloadLabel {
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 13px;
+  color: $dark;
+  margin-bottom: 10px;
+}
+
+.appBtns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  @include tablet-down {
+    justify-content: center;
+  }
+}
+
+.appBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0B0B0B;
+  color: $white;
+  border-radius: $radius-md;
+  padding: 8px 16px;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.appIcon {
+  font-size: 22px;
+}
+
+.appIconPlay {
+  font-size: 20px;
+}
+
+.appBtnText {
+  line-height: 1.1;
+
+  small {
+    font-size: 9px;
+    display: block;
+    opacity: 0.85;
+  }
+
+  strong {
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.imageWrap {
+  position: relative;
+  height: 430px;
+
+  @include tablet-down {
+    height: 300px;
+    order: -1;
+  }
+
+  @include mobile {
+    height: 240px;
+  }
+}
+
+.heroImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: float 6s ease-in-out infinite;
+}

@@ -1,0 +1,129 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  background: $bg-light;
+  padding: 64px 0 72px;
+}
+
+.inner {
+  @include container;
+}
+
+.titleWrap {
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 30px;
+  color: $dark;
+  display: inline-block;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 7px;
+  background: $primary;
+  border-radius: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.iconBox {
+  @include icon-box(transparent);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.cardTitle {
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 22px;
+  color: $dark;
+  margin-bottom: 14px;
+
+  @include mobile {
+    font-size: 20px;
+  }
+}
+
+.cardDesc {
+  font-size: 16px;
+  color: $muted;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.link {
+  font-weight: 700;
+  font-size: 15px;
+  color: $dark;
+  align-self: flex-start;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: $primary;
+    transition: width 0.2s;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+.ctaWrap {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.cta {
+  @include btn-primary;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 30px;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,213 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background: $primary;
+  color: $white;
+  padding: 64px 0 0;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: 30px;
+  padding-bottom: 48px;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.brand {
+  @include tablet {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 24px;
+
+  @include tablet {
+    grid-column: 1 / -1;
+  }
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.logoText {
+  font-family: $font-cursive;
+  font-size: 28px;
+  color: $white;
+}
+
+.appLabel,
+.followLabel {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.appBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 170px;
+  margin-bottom: 22px;
+}
+
+.appBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: $black;
+  color: $white;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 16px;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.appBtnText {
+  line-height: 1;
+
+  small {
+    font-size: 8px;
+    display: block;
+    opacity: 0.85;
+  }
+
+  strong {
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.socialIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: $white;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 0.2s, opacity 0.2s;
+
+  &:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+.col {
+  @include mobile {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 24px;
+  }
+}
+
+.colHeading {
+  font-weight: 700;
+  font-size: 18px;
+  color: $white;
+  margin-bottom: 18px;
+
+  @include mobile {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+}
+
+.colLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.colLink {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.2s;
+
+  &:hover {
+    color: $white;
+    text-decoration: underline;
+  }
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.bottomInner {
+  @include container;
+  @include flex-between;
+  gap: 20px;
+  padding-top: 24px;
+  padding-bottom: 36px;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: $white;
+  color: $dark;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: $radius-sm;
+}

@@ -1,0 +1,44 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding: 64px 0;
+}
+
+.grid {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.bar {
+  flex-shrink: 0;
+  width: 4px;
+  min-height: 40px;
+  background: $primary;
+  border-radius: 2px;
+}
+
+.text {
+  font-weight: 700;
+  font-size: 15px;
+  color: $dark;
+  line-height: 1.5;
+}
